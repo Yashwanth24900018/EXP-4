@@ -1,31 +1,21 @@
-# Experiment 4: DeFi Lending and Borrowing Protocol
-# Aim:
+## Experiment 4: DeFi Lending and Borrowing Protocol
+## Aim:
 To build a decentralized lending protocol where users can deposit assets to earn interest and borrow assets by providing collateral. This experiment introduces concepts like overcollateralization, liquidity pools, and interest accrual in DeFi.
 
-# Algorithm:
-Step 1: Setup Lending and Borrowing Mechanism
-Users deposit ETH into the contract as liquidity.
-
+## Algorithm:
+Step 1: Setup Lending and Borrowing Mechanism Users deposit ETH into the contract as liquidity.
 
 Depositors receive interest based on their deposits.
 
-
 Borrowers can borrow ETH but must provide collateral (e.g., 150% of the borrowed amount).
-
 
 Interest on borrowed funds is calculated dynamically based on utilization rate.
 
+Step 2: Implement Overcollateralization If a borrower’s collateral value drops below a certain liquidation threshold, their collateral is liquidated to repay the debt.
 
-Step 2: Implement Overcollateralization
-If a borrower’s collateral value drops below a certain liquidation threshold, their collateral is liquidated to repay the debt.
+Step 3: Allow Liquidation If collateral < liquidation threshold, liquidators can repay the borrower's debt and claim their collateral at a discount.
 
-
-Step 3: Allow Liquidation
-If collateral < liquidation threshold, liquidators can repay the borrower's debt and claim their collateral at a discount.
-
-
-
-Program:
+## Program:
 ```
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -71,27 +61,22 @@ contract DeFiLending {
         emit Liquidated(borrower, debt, seizedCollateral);
     }
 }
-
 ```
-# Expected Output:
+## Expected Output:
 Users can deposit ETH and earn interest.
-
 
 Users can borrow ETH by providing collateral.
 
-
 If collateral < 150% of borrowed amount, liquidators can seize the collateral.
+<img width="1718" height="916" alt="image" src="https://github.com/user-attachments/assets/0064d687-61a0-4960-8553-36a2a5e5d423" />
 
 
-
-# High-Level Overview:
+## High-Level Overview:
 Teaches key DeFi concepts: lending, borrowing, collateral, liquidation.
-
 
 Introduces risk management: overcollateralization and liquidation.
 
-
 Directly related to DeFi protocols like Aave and Compound.
 
-# RESULT : 
-
+## RESULT :
+Thus decentralized lending protocol where users can deposit assets to earn interest and borrow assets by providing collateral is executed successfully.
